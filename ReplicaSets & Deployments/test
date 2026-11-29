@@ -1,1 +1,55 @@
+ReplicaSet & Deployment Mastery
+Phase 1: ReplicaSet
 
+Start here
+ReplicaSet architecture
+
+Desired vs actual state
+
+YAML structure
+
+Labels and selectors
+
+Self-healing mechanism
+
+Scaling and troubleshooting
+
+Phase 2: Deployment
+
+Deployment architecture
+
+Deployment YAML
+
+Deployment vs ReplicaSet
+
+Scaling applications
+
+Rolling updates
+
+Rollback and revision history
+
+Phase 3: Advanced & Production
+
+RollingUpdate configuration
+
+Recreate strategy
+
+Health probes
+
+Resource requests and limits
+
+Failed deployment troubleshooting
+
+Production-level scenarios
+
+Phase 4: Real-world project
+
+Deploy an Nginx application
+
+Scale replicas
+
+Upgrade application version
+
+Rollback
+
+Debug application failures
