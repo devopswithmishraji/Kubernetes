@@ -1,0 +1,341 @@
+===============================================================================================================
+Level: 1 Basic Pod YAML (apiVersion, kind, metadata, spec, containers, image, name)
+===============================================================================================================
+#Task 1 nginx-pod nginx Basic Pod manifes
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx
+=============================================
+#Task 2 redis-pod redis Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: redis-pod
+spec:
+ containers:
+    - name: redis-container 
+      image: redis
+
+=============================================
+#Task 3 apache-pod httpd Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: apache-pod
+spec:
+ containers:
+    - name: apache-container 
+      image: httpd
+
+=============================================
+#Task 4 ubuntu-pod ubuntu Keep running: sleep 3600
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: ubuntu-pod
+spec:
+ containers:
+    - name: ubuntu-container
+      image: ubuntu 
+      command: 
+       - sleep 
+       - 3600
+=============================================
+#Task 5 (BusyBox Pod) busybox Run: sleep 3600
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: busybox-pod
+spec:
+ containers:
+    - name: busybox-container 
+      image: busybox
+      command: 
+       - sleep 
+       - 3600
+=============================================
+#Task 6 my-first-pod nginx:latest Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: my-first-pod
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+=============================================
+#Task 7 frontend nginx:1.27 Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: frontend
+spec:
+  containers:
+    - name: frontend-container
+      image: nginx:1.27
+=============================================
+#Task 8 backend redis:7 Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: backend
+spec:
+  containers:
+    - name: backend-container
+      image: redis:7
+
+=============================================
+# Task 9 database mysql:8 Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: database
+spec:
+  containers:
+    - name: mysql-container
+      image: mysql:8
+
+=============================================
+# Task 10 cache memcached Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: cache
+spec:
+  containers:
+    - name: memcached-container
+      image: memcached
+=============================================
+# Task 11 python-app python:3.12 Command: python -m http.server 8000
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: python-app
+spec:
+  containers:
+    - name: python-container
+      image: python:3.12
+      command:
+        - python
+        - -m
+        - http.server
+        - 8000
+
+=============================================
+# Task 12 alpine-pod alpine Command: sleep 3600
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: alpine-pod
+spec:
+  containers:
+    - name: alpine-pod-container
+      image: alpine
+      command:
+        - sleep
+        - 3600
+
+=============================================
+# Task 13 nodejs node:22 Command: sleep infinity
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: nodejs
+spec:
+  containers:
+    - name: nodejs-container
+      image: node:22
+      command:
+        - sleep
+        - infinity
+
+=============================================
+# Task 14 golang golang Command: sleep 3600
+
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: golang-pod
+spec:
+  containers:
+    - name: golang-pod-container
+      image: golang
+      command:
+        - sleep
+        - 3600
+
+
+=============================================
+# Task 15 java-app openjdk:21 Command: sleep 3600
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: java-app
+spec:
+  containers:
+    - name: java-pod-container
+      image: openjdk:21
+      command:
+        - sleep
+        - 3600
+
+
+=============================================
+# Task 16 ubuntu-shell ubuntu Command: bash ; Arguments: -c , sleep 3600
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ubuntu-shell
+spec:
+  containers:
+    - name: ubuntu-shell-container
+      image: ubuntu
+      command:
+        - bash
+      args:
+        - -c
+        - sleep 3600
+
+
+=============================================
+# Task 17 busybox-shell busybox Run: echo Hello Kubernetes
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: busybox-shell
+spec:
+  containers:
+    - name: busybox-shell-container
+      image: busybox
+      command:
+        - echo
+        - "Hello Kubernetes"
+
+=============================================
+# Task 18 test-pod nginx Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: test-pod
+spec:
+  containers:
+    - name: test-container
+      image: nginx
+
+
+=============================================
+# Task 19 practice-pod redis Basic Pod manifest
+
+apiVersion: v1
+kind: Pod
+metadata:
+    name: practice-pod
+spec:
+  containers:
+    - name: redis-pod-container
+      image: redis
+
+=============================================
+
+#Task 20 — Level 1 Mini Challenge
+Without looking at previous YAMLs, create a Pod with:
+Pod name: final-basic
+Image: nginx
+Container name: nginx-container
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: final-basic
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx
+
+===============================================================================================================
+Level 2 – Metadata & Namespaces (Tasks 21–40)
+===============================================================================================================
+#Task 21 frontend nginx Label: app=frontend
+=============================================
+#Task 22 backend redis Label: app=backend
+
+=============================================
+Task 23 mysql-db mysql:8 Labels: app=database , tier=backend
+
+=============================================
+Task 24 apache-web httpd Labels: app=web , env=dev
+
+=============================================
+Task 25 test-nginx nginx Labels: app=nginx , version=v1 , owner=vikash
+
+=============================================
+Task 26 notes-app nginx Annotation: owner=vikash
+
+=============================================
+Task 27 shopping-app nginx Annotations: project=ecommerce , team=devops
+
+=============================================
+Task 28 payment nginx Labels: app=payment , env=prod ; Annotation: owner=vikash
+
+=============================================
+Task 29 inventory redis Labels: app=inventory , env=test ; Annotations: project=warehouse , managed-by=manual
+
+=============================================
+Task 30 blog nginx Container name: blog-container
+
+=============================================
+Task 31 api-server nginx Container name: api-container
+
+=============================================
+Task 32 cache-server redis Container name: redis-container
+
+=============================================
+Task 33 frontend-v2 nginx Container name: nginx-container ; Labels: app=frontend , version=v2 ,env=dev
+
+=============================================
+Task 34 nginx-dev nginx Namespace: dev (create the namespace first if it doesn't exist)
+
+=============================================
+Task 35 redis-prod redis Namespace: production
+
+=============================================
+Task 36 apache-test httpd Namespace: test
+=============================================
+Task 37 demo busybox Namespace: dev ; Command: sleep 3600
+=============================================
+Task 38 analytics nginx Labels: app=analytics , env=stage ,team=data ; Annotations:owner=vikash , project=analytics
+=============================================
+Task 39 practice-39 redis Container name: redis-container ; Labels: app=redis , version=v3 ; Annotation: trainer=chatgpt Kubernetes Pod YAML: 100-Task Practice Roadmap Page 3 of 9
+=============================================
+
+# Task 40 — Level 2 Mini Interview Challenge
+Without looking at any previous YAML, create a Pod with:
+Pod name: interview-pod
+Namespace: dev
+Container name: nginx-container
+Image: nginx:latest
+Labels: app=frontend , env=prod , version=v1
+Annotations: owner=vikash , project=learning
