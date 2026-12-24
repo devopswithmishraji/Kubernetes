@@ -355,73 +355,84 @@ spec:
         image: nginx
 
 =============================================
-Task 26 notes-app nginx Annotation: owner=vikash
+#Task 26 notes-app nginx Annotation: owner=vikash
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
+ name: notes-app
  labels: 
-    app: frontend
+    app: notes-app
+ annotation:
+    owner: vikash
 spec:
     containers:
-      - name: frontend-container
+      - name: notes-app-container
         image: nginx
 
 =============================================
-Task 27 shopping-app nginx Annotations: project=ecommerce , team=devops
+#Task 27 shopping-app nginx Annotations: project=ecommerce , team=devops
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
+ name: shopping-app
  labels: 
-    app: frontend
+    app: nginx
+ annotations: 
+    project: ecommerce  
+    team: devops
+    
 spec:
     containers:
-      - name: frontend-container
+      - name: shopping-app-container
         image: nginx
 
+    =============================================
+    #Task 28 payment nginx Labels: app=payment , env=prod ; Annotation: owner=vikash
+
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: payment
+      labels: 
+       app: payment
+       env: prod
+      annotations:
+       owner: vikash
+    spec:
+        containers:
+        - name: payment-container
+          image: nginx
+
 =============================================
-Task 28 payment nginx Labels: app=payment , env=prod ; Annotation: owner=vikash
+#Task 29 inventory redis Labels: app=inventory , env=test ; Annotations: project=warehouse , managed-by=manual
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
+ name: inventory-redis
  labels: 
-    app: frontend
+    app: inventory
+    env: test
+ annotations:
+  project: warehouse
+  managed-by: manual
 spec:
     containers:
-      - name: frontend-container
-        image: nginx
+      - name: redis-container
+        image: redis
 
 =============================================
-Task 29 inventory redis Labels: app=inventory , env=test ; Annotations: project=warehouse , managed-by=manual
+#Task 30 blog nginx Container name: blog-container
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
- labels: 
-    app: frontend
+ name: blog
 spec:
     containers:
-      - name: frontend-container
-        image: nginx
-
-=============================================
-Task 30 blog nginx Container name: blog-container
-
-apiVersion: v1
-kind: Pod
-metadata:
- name: frontend
- labels: 
-    app: frontend
-spec:
-    containers:
-      - name: frontend-container
+      - name: blog-container
         image: nginx
 
 =============================================
@@ -430,12 +441,10 @@ Task 31 api-server nginx Container name: api-container
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
- labels: 
-    app: frontend
+ name: api-server
 spec:
     containers:
-      - name: frontend-container
+      - name: api-container
         image: nginx
 
 =============================================
@@ -452,96 +461,105 @@ spec:
       - name: frontend-container
         image: nginx
 =============================================
-Task 33 frontend-v2 nginx Container name: nginx-container ; Labels: app=frontend , version=v2 ,env=dev
+#Task 33 frontend-v2 nginx Container name: nginx-container ; Labels: app=frontend , version=v2 ,env=dev
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
+ name: frontend-v2
  labels: 
     app: frontend
+    version: v2
+    env: dev
 spec:
     containers:
-      - name: frontend-container
+      - name: nginx-container
         image: nginx
 =============================================
-Task 34 nginx-dev nginx Namespace: dev (create the namespace first if it doesn't exist)
+#Task 34 nginx-dev nginx Namespace: dev (create the namespace first if it doesn't exist)
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
- labels: 
-    app: frontend
+ name: nginx-dev
+ namespace: dev
 spec:
     containers:
-      - name: frontend-container
+      - name: nginx-dev-container
         image: nginx
 =============================================
-Task 35 redis-prod redis Namespace: production
+#Task 35 redis-prod redis Namespace: production
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
- labels: 
-    app: frontend
+ name: redis-prod
+ namespace: production
 spec:
     containers:
-      - name: frontend-container
+      - name: redis-container
+        image: redis
+=============================================
+#Task 36 apache-test httpd Namespace: test
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: apache-test
+ namespace: test
+spec:
+    containers:
+      - name: apache-container
+        image: httpd
+=============================================
+#Task 37 demo busybox Namespace: dev ; Command: sleep 3600
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: demo
+ namespace: dev
+ command:
+  - sleep
+  - "3600"
+spec:
+    containers:
+      - name: dev-container
+        image: busybox
+=============================================
+#Task 38 analytics nginx Labels: app=analytics , env=stage ,team=data ; Annotations:owner=vikash , project=analytics
+
+apiVersion: v1
+kind: Pod
+metadata:
+ name: analytics
+ labels: 
+    app: analytics
+    env: stage
+    team: data
+ annotations:
+    owner: vikash
+    project: analytics
+spec:
+    containers:
+      - name: nginx-container
         image: nginx
 =============================================
-Task 36 apache-test httpd Namespace: test
+#Task 39 practice redis Container name: redis-container ; Labels: app=redis , version=v3 ; Annotation: trainer=chatgpt Kubernetes Pod YAML: 100-Task Practice Roadmap Page 3 of 9
 
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
+ name: practice
  labels: 
-    app: frontend
+    app: redis
+    version: v3
+ annotations:
+  trainer: chatgpt
 spec:
     containers:
-      - name: frontend-container
-        image: nginx
-=============================================
-Task 37 demo busybox Namespace: dev ; Command: sleep 3600
-
-apiVersion: v1
-kind: Pod
-metadata:
- name: frontend
- labels: 
-    app: frontend
-spec:
-    containers:
-      - name: frontend-container
-        image: nginx
-=============================================
-Task 38 analytics nginx Labels: app=analytics , env=stage ,team=data ; Annotations:owner=vikash , project=analytics
-
-apiVersion: v1
-kind: Pod
-metadata:
- name: frontend
- labels: 
-    app: frontend
-spec:
-    containers:
-      - name: frontend-container
-        image: nginx
-=============================================
-Task 39 practice-39 redis Container name: redis-container ; Labels: app=redis , version=v3 ; Annotation: trainer=chatgpt Kubernetes Pod YAML: 100-Task Practice Roadmap Page 3 of 9
-
-apiVersion: v1
-kind: Pod
-metadata:
- name: frontend
- labels: 
-    app: frontend
-spec:
-    containers:
-      - name: frontend-container
-        image: nginx
+      - name: redis-container
+        image: redis
 =============================================
 
 # Task 40 — Level 2 Mini Interview Challenge
@@ -556,11 +574,17 @@ Annotations: owner=vikash , project=learning
 apiVersion: v1
 kind: Pod
 metadata:
- name: frontend
+ name: interview-pod
+ namespace: dev
  labels: 
     app: frontend
+    env: prod 
+    version: v1
+ annotations: 
+    owner: vikash  
+    project: learning
 spec:
     containers:
-      - name: frontend-container
-        image: nginx
+      - name: nginx-container
+        image: nginx:latest
 
