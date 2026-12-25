@@ -588,3 +588,230 @@ spec:
       - name: nginx-container
         image: nginx:latest
 
+===============================================================================================================
+Level 3 – Commands, Args, Env & Ports (Tasks 41–60) 
+===============================================================================================================
+
+# Task 41 nginx-port nginx Container name: nginx-container ; Expose container port: 80
+=============================================
+Task 42 redis-port redis Container name: redis-container ;
+Container port: 6379
+=============================================
+☐ Task 43 apache-port httpd Container port: 80
+=============================================
+☐ Task 44 busybox-command busybox Run command: echo Hello
+Kubernetes
+=============================================
+☐ Task 45 busybox-sleep busybox Run: sleep 3600
+=============================================
+☐ Task 46 ubuntu-command ubuntu Command: bash ; Arguments: -c , sleep
+3600
+=============================================
+☐ Task 47 python-server python:3.12 Run: python -m http.server 8000 ;
+Expose port: 8000
+=============================================
+☐ Task 48 node-app node:22 Command: node ; Arguments: -e ,
+console.log("Hello Kubernetes")
+=============================================
+☐ Task 49 env-demo nginx Env: APP_ENV=production
+=============================================
+☐ Task 50 database-env mysql:8 Env:
+MYSQL_ROOT_PASSWORD=password123
+=============================================
+☐ Task 51 multi-env nginx Env: APP_NAME=frontend ,
+VERSION=v1 , ENV=dev
+=============================================
+☐ Task 52 redis-config redis Env: MODE=cache
+=============================================
+☐ Task 53 nginx-policy nginx:lates
+t
+imagePullPolicy: Always
+=============================================
+☐ Task 54 nginx-ifnot nginx imagePullPolicy: IfNotPresent
+Kubernetes Pod YAML: 100-Task Practice Roadmap Page 4 of 9
+Done Task Pod Name Image Specifications
+=============================================
+☐ Task 55 combined-app nginx Container name: web-container ; Port:
+80 ; Env: APP=frontend
+=============================================
+☐ Task 56 backend-service redis Port: 6379 ; Env: ENV=production
+=============================================
+☐ Task 57 worker busybox Command: sleep ; Args: 3600 ; Env:
+ROLE=worker
+=============================================
+☐ Task 58 api-server nginx Label: app=api ; Port: 8080 ; Env:
+ENV=prod
+=============================================
+☐ Task 59 production-app nginx:1.27 Container: nginx-container ; Port: 80 ;
+Env: APP_VERSION=v1 ;
+imagePullPolicy: Always
+=============================================
+☐ Task 60 — Level 3 Capstone Challenge
+Create a Pod with:
+Pod name: shopping-cart
+Namespace: production
+Container name: cart-container
+Image: nginx:latest
+Labels: app=cart , tier=frontend
+Annotation: owner=vikash
+Port: 80
+Environment: APP_ENV=production
+Image pull policy: Always
+===============================================================================================================
+Level 4 – Storage, Config & Resources (Tasks 61–80)
+===============================================================================================================
+Done Task Pod Name Image(s) Volume & Mount Requirements
+☐ Task 61 volume-demo nginx emptyDir volume: data-volume ; Mount:
+/data
+☐ Task 62 nginx-storage nginx Volume: html-volume ; Mount:
+/usr/share/nginx/html
+☐ Task 63 shared-volume Container 1:
+nginx ;
+Container 2:
+busybox
+Both containers share volume: shareddata ; Mount: /shared
+☐ Task 64 log-container nginx Volume: logs ; Mount: /var/log/nginx
+☐ Task 65 cache-app redis emptyDir volume: cache-volume ; Mount:
+/cache
+Kubernetes Pod YAML: 100-Task Practice Roadmap Page 5 of 9
+Done Task Pod Name Image(s) Volume & Mount Requirements
+☐ Task 66 app-storage nginx Two volumes: config (mount
+/etc/config ) and data (mount
+/data )
+☐ Task 67 multi-volume ubuntu Command: sleep 3600 ; Volume: tempstorage ; Mount: /tmp/data
+☐ Task 68 backup-app busybox Command: sleep 3600 ; emptyDir
+volume: backup-volume ; Mount:
+/backup
+Section B — ConfigMaps (Tasks 69–74)
+Done Task Pod / Resource Image ConfigMap & Injection Requirements
+☐ Task 69 ConfigMap: appconfig + nginx Pod
+nginx ConfigMap data: APP_NAME=shopping ,
+ENV=dev ; Use as env vars in nginx Pod
+☐ Task 70 ConfigMap:
+database-config
++ Pod
+(any) ConfigMap data: DB_HOST=mysql ,
+DB_PORT=3306 ; Use inside a Pod
+☐ Task 71 Pod: configvolume
+nginx (or any) Mount ConfigMap nginx-config as a
+volume at /etc/config
+☐ Task 72 ConfigMap: appsettings + nginx
+Pod
+nginx ConfigMap data: LOG_LEVEL=INFO ,
+APP_VERSION=v1 ; Inject into nginx
+container
+☐ Task 73 Pod: backendconfig
+redis Use ConfigMap redis-settings as
+environment variables
+☐ Task 74 Pod: paymentservice
+(production-style)
+nginx ConfigMap: payment-config ; Env vars:
+MODE=production , REGION=india
+Section C — Secrets (Tasks 75–78)
+Done Task Pod / Resource Image Secret & Injection Requirements
+☐ Task 75 Secret: db-secret
++ MySQL Pod
+mysql Secret data: username=admin ,
+password=password123 ; Use in MySQL
+Pod
+☐ Task 76 Pod: mysql-prod mysql:8 Use Secret mysql-secret for
+MYSQL_ROOT_PASSWORD
+☐ Task 77 Secret: apisecret + nginx Pod
+nginx Secret data: API_KEY=mykey123 ; Inject
+into nginx Pod
+☐ Task 78 Pod: secure-app nginx Use Secret, ConfigMap, and direct
+environment variables
+Kubernetes Pod YAML: 100-Task Practice Roadmap Page 6 of 9
+Section D — Resource Management (Tasks 79–80)
+☐ Task 79 — resource-demo
+Image: nginx
+Requests: CPU 250m , Memory 256Mi
+Limits: CPU 500m , Memory 512Mi
+===============================================================================================================
+☐ Task 80 — Level 4 Production Challenge
+===============================================================================================================
+
+Create a production Pod with:
+Pod name: production-web
+Image: nginx:latest
+Container name: web-container
+Labels: app=web , env=prod
+ConfigMap: web-config
+Secret: web-secret
+Volume: web-data mounted at /data
+Resources: Requests (CPU: 500m , Memory: 512Mi ) | Limits (CPU: 1 , Memory: 1Gi )
+Level 5 – Advanced Production Pods (Tasks 81–100)
+Section A — Liveness Probes (Tasks 81–84)
+Done Task Pod Name Image Liveness Probe Configuration
+☐ Task 81 liveness-nginx nginx HTTP GET / on port 80 ; Initial delay:
+10s ; Period: 5s
+☐ Task 82 liveness-http nginx HTTP GET /health on port 8080
+☐ Task 83 livenesscommand
+busybox Command: sleep 3600 ; Liveness exec
+command: cat /tmp/healthy
+☐ Task 84 payment-api
+(production Pod)
+nginx HTTP liveness probe; Delay: 15s ; Period:
+10s
+Section B — Readiness Probes (Tasks 85–87)
+Done Task Pod Name Image Probe Configuration
+☐ Task 85 readiness-nginx nginx Readiness probe: HTTP / on port 80
+☐ Task 86 database-check mysql:8 Readiness probe using command:
+mysqladmin ping
+☐ Task 87 backend-service redis Add both readiness probe and liveness
+probe
+Kubernetes Pod YAML: 100-Task Practice Roadmap Page 7 of 9
+Section C — Startup Probes (Tasks 88–89)
+Done Task Pod Name Image Startup Probe Configuration
+☐ Task 88 slow-app nginx Startup probe: HTTP / on port 80 ;
+failureThreshold: 30 ;
+periodSeconds: 10
+☐ Task 89 java-service openjdk:21 Add startup probe
+Section D — Init Containers (Tasks 90–93)
+Done Task Pod Name Main Container Init Container(s) & Behavior
+☐ Task 90 init-demo nginx Init container: busybox ; Command: echo
+Initialization Complete
+☐ Task 91 database-init mysql Init container: busybox ; Command: echo
+Preparing Database
+☐ Task 92 app-with-config nginx Init container: busybox creates
+/config/app.conf ; Shared volume with
+main container
+☐ Task 93 multi-init nginx Two init containers: (1) busybox , (2)
+alpine
+Section E — Security Context (Tasks 94–96)
+Done Task Pod Name Image Security Context Settings
+☐ Task 94 security-demo nginx Run container as user: 1000
+( runAsUser: 1000 )
+☐ Task 95 readonlycontainer
+nginx readOnlyRootFilesystem: true
+☐ Task 96 non-root-app nginx Do not run as root ( runAsNonRoot:
+true ); User ID: 1001
+Section F — Service Account & Final Production Challenges (Tasks 97–100)
+☐ Task 97 — service-account-demo
+Create ServiceAccount named app-sa
+Create Pod named service-account-demo that uses app-sa
+☐ Task 98 — web-production (Production Pod)
+Image: nginx
+Must include: labels, annotations, resources, readiness probe, liveness probe, and environment
+variables
+Kubernetes Pod YAML: 100-Task Practice Roadmap Page 8 of 9
+☐ Task 99 — ecommerce-app (Real Application Pod)
+Frontend container: nginx
+Backend sidecar container: redis
+Must include: labels, ConfigMap, Secret, volume, probes, and resources
+☐ Task 100 — Final Production-Ready Pod Challenge
+Create a complete production-ready Pod with the following specifications:
+Pod Name: shopping-platform
+Metadata:
+Labels: app=shopping , env=production , tier=frontend
+Annotations: owner=vikash , project=ecommerce
+Container:
+Name: web-container
+Image: nginx:latest
+Port: 80
+Configuration: ConfigMap, Secret, and environment variables
+Storage: Volume named app-data mounted at /data
+Reliability: Liveness probe, Readiness probe, and Startup probe
+Resources:
+Requests: CPU 500m , Memory 512Mi
+Limits: CPU 1 , Memory 1Gi
